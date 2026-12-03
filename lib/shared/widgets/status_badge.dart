@@ -53,3 +53,46 @@ class StatusBadge extends StatelessWidget {
     );
   }
 }
+
+class StatusLabel extends StatelessWidget {
+  final String label;
+  final BadgeVariant variant;
+
+  const StatusLabel({
+    super.key,
+    required this.label,
+    required this.variant,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    final color = switch (variant) {
+      BadgeVariant.primary => AppColors.onPrimaryContainer,
+      BadgeVariant.neutral => AppColors.onSurfaceMuted,
+      BadgeVariant.urgent => AppColors.onUrgentContainer,
+      BadgeVariant.warning => AppColors.onWarningContainer,
+      BadgeVariant.success => AppColors.onSuccessContainer,
+    };
+
+    return Row(
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        Container(
+          width: 8,
+          height: 8,
+          decoration: BoxDecoration(
+            color: color,
+            shape: BoxShape.circle,
+          ),
+        ),
+        const SizedBox(width: 8),
+        Text(
+          label,
+          style: Theme.of(context).textTheme.labelMedium?.copyWith(
+                color: color,
+              ),
+        ),
+      ],
+    );
+  }
+}

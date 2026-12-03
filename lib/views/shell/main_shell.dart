@@ -49,19 +49,30 @@ class _MainShellState extends State<MainShell> {
         index: _currentIndex,
         children: screens,
       ),
-      bottomNavigationBar: Container(
-        decoration: const BoxDecoration(
-          color: AppColors.surface,
-          border: Border(
-            top: BorderSide(color: AppColors.outline),
-          ),
-        ),
-        child: SafeArea(
-          top: false,
-          child: SizedBox(
-            height: 68,
-            child: Row(
-              children: [
+      bottomNavigationBar: SafeArea(
+        top: false,
+        minimum: const EdgeInsets.fromLTRB(16, 0, 16, 12),
+        child: Center(
+          heightFactor: 1,
+          child: ConstrainedBox(
+            constraints: const BoxConstraints(maxWidth: 560),
+            child: Container(
+              decoration: BoxDecoration(
+                color: AppColors.primary,
+                borderRadius: BorderRadius.circular(22),
+                boxShadow: [
+                  BoxShadow(
+                    color: AppColors.primary.withValues(alpha: 0.22),
+                    blurRadius: 18,
+                    offset: const Offset(0, 6),
+                  ),
+                ],
+              ),
+              clipBehavior: Clip.antiAlias,
+              child: SizedBox(
+                height: 68,
+                child: Row(
+                  children: [
                 _NavItem(
                   icon: Icons.folder_open_outlined,
                   activeIcon: Icons.folder_open_rounded,
@@ -84,7 +95,9 @@ class _MainShellState extends State<MainShell> {
                   isSelected: _currentIndex == 2,
                   onTap: () => _onTabSelected(2),
                 ),
-              ],
+                  ],
+                ),
+              ),
             ),
           ),
         ),
@@ -112,7 +125,9 @@ class _NavItem extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final color = isSelected ? AppColors.primary : AppColors.onSurfaceMuted;
+    final color = isSelected
+        ? AppColors.onPrimary
+        : AppColors.onPrimary.withValues(alpha: 0.72);
 
     return Expanded(
       child: InkWell(

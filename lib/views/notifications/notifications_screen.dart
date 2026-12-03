@@ -3,6 +3,7 @@ import '../../controllers/navigation_controller.dart';
 import '../../models/notification_item.dart';
 import '../../shared/theme/app_colors.dart';
 import '../../shared/theme/app_theme.dart';
+import '../../shared/widgets/portal_page_layout.dart';
 import '../../shared/widgets/status_badge.dart';
 
 class NotificationsScreen extends StatefulWidget {
@@ -69,86 +70,56 @@ class _NotificationsScreenState extends State<NotificationsScreen> {
 
   @override
   Widget build(BuildContext context) {
-    final textTheme = Theme.of(context).textTheme;
-
-    return SafeArea(
-      child: Center(
-        child: ConstrainedBox(
-          constraints: const BoxConstraints(maxWidth: 420),
-          child: SingleChildScrollView(
-            padding: const EdgeInsets.fromLTRB(16, 20, 16, 24),
+    return PortalPageLayout(
+      icon: Icons.notifications_rounded,
+      title: 'Notifications',
+      subtitle: 'OCP Para\u00f1aque City',
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          Align(
+            alignment: Alignment.centerRight,
+            child: _unreadCount > 0
+                ? StatusBadge(
+                    label: '$_unreadCount Unread',
+                    variant: BadgeVariant.urgent,
+                  )
+                : const StatusBadge(
+                    label: 'All Read',
+                    variant: BadgeVariant.neutral,
+                  ),
+          ),
+          const SizedBox(height: 16),
+          Container(
+            decoration: BoxDecoration(
+              color: AppColors.surface,
+              borderRadius: BorderRadius.circular(16),
+              border: Border.all(color: AppColors.outline),
+            ),
+            clipBehavior: Clip.antiAlias,
             child: Column(
-              crossAxisAlignment: CrossAxisAlignment.stretch,
-              children: [
-                // Top Mobile Header
-                Row(
-                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                  crossAxisAlignment: CrossAxisAlignment.center,
+              children: List.generate(_notifications.length, (index) {
+                final item = _notifications[index];
+                final isLast = index == _notifications.length - 1;
+
+                return Column(
                   children: [
-                    Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        Text(
-                          'OCP Parañaque City',
-                          style: textTheme.labelMedium?.copyWith(
-                            color: AppColors.onSurfaceMuted,
-                          ),
-                        ),
-                        const SizedBox(height: 4),
-                        Text(
-                          'Notifications',
-                          style: textTheme.headlineLarge,
-                        ),
-                      ],
+                    _NotificationTile(
+                      item: item,
+                      onTap: () => _handleTapNotification(item),
                     ),
-                    if (_unreadCount > 0)
-                      StatusBadge(
-                        label: '$_unreadCount Unread',
-                        variant: BadgeVariant.urgent,
-                      )
-                    else
-                      const StatusBadge(
-                        label: 'All Read',
-                        variant: BadgeVariant.neutral,
+                    if (!isLast)
+                      const Divider(
+                        height: 1,
+                        thickness: 1,
+                        color: AppColors.outline,
                       ),
                   ],
-                ),
-                const SizedBox(height: 20),
-
-                // Mobile Alert Feed Card
-                Container(
-                  decoration: BoxDecoration(
-                    color: AppColors.surface,
-                    borderRadius: BorderRadius.circular(16),
-                    border: Border.all(color: AppColors.outline),
-                  ),
-                  clipBehavior: Clip.antiAlias,
-                  child: Column(
-                    children: List.generate(_notifications.length, (index) {
-                      final item = _notifications[index];
-                      final isLast = index == _notifications.length - 1;
-
-                      return Column(
-                        children: [
-                          _NotificationTile(
-                            item: item,
-                            onTap: () => _handleTapNotification(item),
-                          ),
-                          if (!isLast)
-                            const Divider(
-                              height: 1,
-                              thickness: 1,
-                              color: AppColors.outline,
-                            ),
-                        ],
-                      );
-                    }),
-                  ),
-                ),
-              ],
+                );
+              }),
             ),
           ),
-        ),
+        ],
       ),
     );
   }

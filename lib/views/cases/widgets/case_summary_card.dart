@@ -73,18 +73,22 @@ class CaseSummaryCard extends StatelessWidget {
               ),
               const SizedBox(height: 12),
 
-              // Classification & Role Pills
+              // Classification and party role labels
               Wrap(
-                spacing: 8,
+                spacing: 16,
                 runSpacing: 8,
                 children: [
-                  StatusBadge(
-                    label: classification,
-                    variant: BadgeVariant.primary,
+                  Text(
+                    classification,
+                    style: textTheme.labelMedium?.copyWith(
+                      color: AppColors.primary,
+                    ),
                   ),
-                  StatusBadge(
-                    label: partyRole,
-                    variant: BadgeVariant.neutral,
+                  Text(
+                    partyRole,
+                    style: textTheme.labelMedium?.copyWith(
+                      color: AppColors.onSurfaceMuted,
+                    ),
                   ),
                 ],
               ),
@@ -98,11 +102,14 @@ class CaseSummaryCard extends StatelessWidget {
                     top: BorderSide(color: AppColors.outline),
                   ),
                 ),
-                child: Row(
-                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                child: Wrap(
+                  alignment: WrapAlignment.spaceBetween,
+                  crossAxisAlignment: WrapCrossAlignment.center,
+                  spacing: 8,
+                  runSpacing: 8,
                   children: [
                     Text('Approved Status', style: textTheme.bodySmall),
-                    StatusBadge(
+                    StatusLabel(
                       label: approvedStatus,
                       variant: statusVariant,
                     ),

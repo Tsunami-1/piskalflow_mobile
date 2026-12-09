@@ -3,7 +3,6 @@ import '../../controllers/navigation_controller.dart';
 import '../../shared/theme/app_colors.dart';
 import '../../shared/theme/app_theme.dart';
 import '../../shared/widgets/portal_page_layout.dart';
-import '../../shared/widgets/status_badge.dart';
 
 class ProfileScreen extends StatelessWidget {
   const ProfileScreen({super.key});
@@ -60,9 +59,23 @@ class ProfileScreen extends StatelessWidget {
                             ),
                           ),
                           const SizedBox(width: 8),
-                          const StatusBadge(
-                            label: 'Verified',
-                            variant: BadgeVariant.success,
+                          Row(
+                            mainAxisSize: MainAxisSize.min,
+                            children: [
+                              const Icon(
+                                Icons.verified_rounded,
+                                size: 16,
+                                color: AppColors.onSuccessContainer,
+                              ),
+                              const SizedBox(width: 4),
+                              Text(
+                                'Verified',
+                                style: textTheme.bodySmall?.copyWith(
+                                  color: AppColors.onSuccessContainer,
+                                  fontWeight: FontWeight.w600,
+                                ),
+                              ),
+                            ],
                           ),
                         ],
                       ),
@@ -154,15 +167,15 @@ class ProfileScreen extends StatelessWidget {
           ),
           const SizedBox(height: 20),
 
-          // Destructive Sign Out Button
+          // Sign Out Button
           SizedBox(
             height: 46,
             child: OutlinedButton.icon(
               onPressed: () => NavigationController.logoutToLogin(context),
               style: OutlinedButton.styleFrom(
-                backgroundColor: AppColors.urgentContainer,
-                foregroundColor: AppColors.onUrgentContainer,
-                side: const BorderSide(color: AppColors.urgentOutline),
+                backgroundColor: AppColors.surface,
+                foregroundColor: AppColors.onSurface,
+                side: const BorderSide(color: AppColors.outline),
                 shape: RoundedRectangleBorder(
                   borderRadius: BorderRadius.circular(12),
                 ),

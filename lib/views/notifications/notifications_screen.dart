@@ -4,7 +4,6 @@ import '../../models/notification_item.dart';
 import '../../shared/theme/app_colors.dart';
 import '../../shared/theme/app_theme.dart';
 import '../../shared/widgets/portal_page_layout.dart';
-import '../../shared/widgets/status_badge.dart';
 
 class NotificationsScreen extends StatefulWidget {
   const NotificationsScreen({super.key});
@@ -53,8 +52,6 @@ class _NotificationsScreenState extends State<NotificationsScreen> {
     ),
   ];
 
-  int get _unreadCount => _notifications.where((n) => !n.isRead).length;
-
   void _handleTapNotification(NotificationItem item) {
     if (!item.isRead) {
       setState(() {
@@ -77,19 +74,6 @@ class _NotificationsScreenState extends State<NotificationsScreen> {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          Align(
-            alignment: Alignment.centerRight,
-            child: _unreadCount > 0
-                ? StatusBadge(
-                    label: '$_unreadCount Unread',
-                    variant: BadgeVariant.urgent,
-                  )
-                : const StatusBadge(
-                    label: 'All Read',
-                    variant: BadgeVariant.neutral,
-                  ),
-          ),
-          const SizedBox(height: 16),
           Container(
             decoration: BoxDecoration(
               color: AppColors.surface,

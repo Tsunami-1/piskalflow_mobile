@@ -8,6 +8,7 @@ class AppTheme {
   static ThemeData get lightTheme {
     return ThemeData(
       useMaterial3: true,
+      fontFamily: GoogleFonts.inter().fontFamily,
       scaffoldBackgroundColor: AppColors.canvas,
       colorScheme: const ColorScheme.light(
         primary: AppColors.primary,
@@ -19,59 +20,59 @@ class AppTheme {
         outline: AppColors.outline,
       ),
       textTheme: TextTheme(
-        headlineLarge: GoogleFonts.redHatText(
+        headlineLarge: GoogleFonts.inter(
           fontSize: 24,
           height: 30 / 24,
           letterSpacing: -0.3,
           fontWeight: FontWeight.w700,
           color: AppColors.onSurface,
         ),
-        headlineMedium: GoogleFonts.redHatText(
+        headlineMedium: GoogleFonts.inter(
           fontSize: 20,
           height: 26 / 20,
           letterSpacing: -0.2,
           fontWeight: FontWeight.w700,
           color: AppColors.onSurface,
         ),
-        titleLarge: GoogleFonts.redHatText(
+        titleLarge: GoogleFonts.inter(
           fontSize: 17,
           height: 22 / 17,
           letterSpacing: -0.1,
           fontWeight: FontWeight.w600,
           color: AppColors.onSurface,
         ),
-        titleMedium: GoogleFonts.redHatText(
+        titleMedium: GoogleFonts.inter(
           fontSize: 15,
           height: 20 / 15,
           fontWeight: FontWeight.w600,
           color: AppColors.onSurface,
         ),
-        bodyMedium: GoogleFonts.lato(
+        bodyMedium: GoogleFonts.inter(
           fontSize: 14,
           height: 21 / 14,
           fontWeight: FontWeight.w400,
           color: AppColors.onSurface,
         ),
-        bodySmall: GoogleFonts.lato(
+        bodySmall: GoogleFonts.inter(
           fontSize: 13,
           height: 18 / 13,
           fontWeight: FontWeight.w400,
           color: AppColors.onSurfaceMuted,
         ),
-        labelLarge: GoogleFonts.lato(
+        labelLarge: GoogleFonts.inter(
           fontSize: 14,
           height: 18 / 14,
           letterSpacing: 0.1,
           fontWeight: FontWeight.w600,
         ),
-        labelMedium: GoogleFonts.lato(
+        labelMedium: GoogleFonts.inter(
           fontSize: 12,
           height: 16 / 12,
           letterSpacing: 0.2,
           fontWeight: FontWeight.w600,
           color: AppColors.onSurface,
         ),
-        labelSmall: GoogleFonts.lato(
+        labelSmall: GoogleFonts.inter(
           fontSize: 11,
           height: 14 / 11,
           letterSpacing: 0.3,
@@ -81,7 +82,7 @@ class AppTheme {
     );
   }
 
-  static TextStyle get monoMedium => GoogleFonts.redHatMono(
+  static TextStyle get monoMedium => GoogleFonts.inter(
         fontSize: 13,
         height: 18 / 13,
         letterSpacing: 0.2,
@@ -89,7 +90,7 @@ class AppTheme {
         color: AppColors.onSurface,
       );
 
-  static TextStyle get monoSmall => GoogleFonts.redHatMono(
+  static TextStyle get monoSmall => GoogleFonts.inter(
         fontSize: 11,
         height: 14 / 11,
         letterSpacing: 0.2,
